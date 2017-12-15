@@ -1,4 +1,4 @@
-ADAMpro is the persistent polystore (based on Apache Spark) for all data required for retrieval. 
+ADAMpro is the persistent polystore (based on [Apache Spark](http://spark.apache.org/)) for all data required for retrieval. 
 
 # Quick start
 
