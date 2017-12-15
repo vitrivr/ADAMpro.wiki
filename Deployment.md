@@ -14,7 +14,7 @@ docker exec adampro /adampro/update.sh
 Note that the Docker container makes use of a number of environment variables which can be adjusted, e.g., for better performance. Note in particular `ADAMPRO_MEMORY` which is set to `2g`. A few other environment variables, e.g., `ADAMPRO_START_WEBUI`, can be used to denote whether certain parts (in this case the web UI) of ADAMpro should be started or not.
 
 
-## Self-contained Docker container
+# Self-contained Docker container
 We have presented how to start a minimal Docker container. For self-container containers which come with PostgreSQL and solr within the container, you may use
 ```
 docker run --name adampro -p 4040:4040 -p 5890:5890 -p 9099:9099 -d vitrivr/adampro:latest-selfcontained
@@ -29,7 +29,7 @@ docker exec adampro tar -C /adampro/data/ -xzf /adampro/data/osvc.tar.gz
 docker restart adampro
 ```
 
-## Native deployment
+# Native deployment
 ADAMpro can be built using [sbt](http://www.scala-sbt.org/). We provide various sbt tasks to simplify the deployment and development.
 
 * `assembly` creates a fat jar with ADAMpro to submit to spark, run `sbt proto` first
@@ -66,7 +66,7 @@ sbt run
 for running ADAMpro, as well. **Note that the storage engines specified in the configuration have to be running already or you have to adjust the config file accordingly.**
 
 
-## Deployment using docker-compose
+# Deployment using docker-compose
 We provide a number of docker-compose scripts which can be used to setup the full environment. Check out the ADAMpro repository and go to the folder `scripts/docker` and run 
 ```
 docker-compose up
@@ -79,7 +79,7 @@ docker-compose scale worker=5
 Note that this setup will not use Hadoop for creating a HDFS, but will rather just mount a folder to all Docker containers (both master and worker container). Therefore this deployment will only work if all containers run on one single machine.
 
 
-## Virtually distributed deployment using HDFS with docker-compose
+# Virtually distributed deployment using HDFS with docker-compose
 ADAMpro can be started in a virtually distributed setup using docker-compose. The folder `scripts/docker-hdfs` contains a `docker-compose.yml`; move into the `docker-hdfs` folder and run:
 ```
 docker-compose up
@@ -87,7 +87,7 @@ docker-compose up
 This will start up a master and a single worker node. Note that using the `scale` command of `docker-compose` you may create multiple workers; however, the number of master nodes (and Hadoop name nodes) is limited to 1.
 
 
-## Distributed deployment using HDFS with Docker
+# Distributed deployment using HDFS with Docker
 ADAMpro can be started in a truly distributed setup with independent nodes connected via network. On the master node run
 ``` 
 export ENV_ADAMPRO_MASTER_HOSTNAME=$HOSTNAME 
@@ -105,5 +105,5 @@ where you should set the hostname and the ip address of the master node, and the
 
 To open up the web UI of ADAMpro go to the master node. Port 9099 will serve, as usual the web UI. Similarly, for connecting via grpc to ADAMpro, connect to the master.
 
-## Deployment using Docker swarm
+# Deployment using Docker swarm
 Consider [the official documentation](https://docs.docker.com/engine/swarm/swarm-tutorial/) and [this inofficial documentation](https://github.com/sfedyakov/hadoop-271-cluster#3-running-hadoop-cluster-on-distributed-machines-with-docker-machine-and-docker-compose) for more information on how to use the images with Docker swarm and how to set up a Docker swarm cluster.
