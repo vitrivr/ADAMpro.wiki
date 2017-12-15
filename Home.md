@@ -1,6 +1,6 @@
 ADAMpro is the persistent polystore (based on Apache Spark) for all data required for retrieval. 
 
-# Quick start – Getting started
+# Quick start
 
 In the following, we present how to easily setup and run ADAMpro. For this, we make use of the Docker image released on [Docker Hub](https://hub.docker.com/r/vitrivr/adampro/).
 
