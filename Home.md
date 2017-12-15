@@ -13,7 +13,7 @@ docker pull vitrivr/adampro:latest
 
 or run directly using (with the recommended ports being opened):
 ```
-docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -d vitrivr/adampro:latest
+docker run --name adampro -p 4040:4040 -p 5890:5890 -p 9099:9099 -d vitrivr/adampro:latest
 ```
 where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI and port 4040 is for the Spark web UI.
 
