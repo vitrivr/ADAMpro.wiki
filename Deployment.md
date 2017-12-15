@@ -1,7 +1,5 @@
-For introductory information see the [[getting started|Home#quick-start--getting-started]]  section of the documentation. 
-
 # Simple Docker container
-The simple Docker image has been presented in the getting started section already. It allows to store data in Apache Parquet file, but makes no use of other storage engines or distribution. For starting the simple deployment run
+The simple Docker image has been presented in the [[getting started|Home#quick-start]] section already. It allows to store data in Apache Parquet file, but makes no use of other storage engines or distribution. For starting the simple deployment run
 ```
 docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -d vitrivr/adampro:latest
 ```
