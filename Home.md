@@ -24,15 +24,7 @@ http://localhost:9099
 ```
 to open the ADAMpro UI (and ``http://localhost:4040`` for the Spark UI). Furthermore, you can connect on port 5890 to make use of the database.
 
-Our Docker containers come with an update script located at `/adampro/update.sh`, which allows you to check out the newest version of the code from the repository and re-build the jars without creating a new container (and therefore loosing existing data). To run the update routine, run in your host system:
-
-```
-docker exec adampro /adampro/update.sh
-```
-
-Note that the Docker container makes use of a number of environment variables which can be adjusted, e.g., for better performance. Note in particular `ADAMPRO_MEMORY` which is set to `2g`. A few other environment variables, e.g., `ADAMPRO_START_WEBUI`, can be used to denote whether certain parts of ADAMpro should be started or not.
-
-Using the aforementioned options for creating the Docker container, will create a container which stores the data in files. Other Docker tags are available for containers which e.g., come with PostgreSQL and solr installed, or which use HDFS.
+Using the aforementioned options for creating the Docker container, will create a container which stores the data in Apache Parquet files. Other Docker tags are available for containers which e.g., come with PostgreSQL and solr installed, or which use HDFS.
 
 
 ## Configuration
@@ -111,13 +103,30 @@ For checking the performance of ADAMpro, also consider the creation of flame gra
 
 
 ## Deployment
-For introductory information see the [getting started](#getting-started) section in this documentation.
+For introductory information see the [getting started](#getting-started) section in this documentation. 
+
+### Simple Docker container
+The simple Docker image has been presented in the getting started section already. It allows to store data in Apache Parquet file, but makes no use of other storage engines or distribution. For starting the simple deployment run
+```
+docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -d vitrivr/adampro:latest
+```
+where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI and port 4040 is for the Spark web UI.
+
+Our Docker containers come with an update script located at `/adampro/update.sh`, which allows you to check out the newest version of the code from the repository and re-build the jars without creating a new container (and therefore loosing existing data). To run the update routine, run in your host system:
+
+```
+docker exec adampro /adampro/update.sh
+```
+
+Note that the Docker container makes use of a number of environment variables which can be adjusted, e.g., for better performance. Note in particular `ADAMPRO_MEMORY` which is set to `2g`. A few other environment variables, e.g., `ADAMPRO_START_WEBUI`, can be used to denote whether certain parts (in this case the web UI) of ADAMpro should be started or not.
+
 
 ### Self-contained Docker container
 We have presented how to start a minimal Docker container. For self-container containers which come with PostgreSQL and solr within the container, you may use
 ```
-docker run --name adampro -p 5005:5005 -p 5890:5890 -p 9099:9099 -p 5432:5432 -p 9000:9000 -p 4040:4040 -d vitrivr/adampro:latest-selfcontained
+docker run --name adampro -p 4040:4040 -p 5890:5890 -p 9099:9099 -d vitrivr/adampro:latest-selfcontained
 ```
+where port 4040 serves the Spark web UI and port 9099 the ADAMpro UI. Port 5890 allows to connect using the grpc interface to ADAMpro.
 
 For demo purposes, this container can be filled with data. We provide the OSVC data for [download](http://download-dbis.dmi.unibas.ch/ADAMpro/osvc.tar.gz). Untar the folder and copy to `adampro/data`; then restart the container.
 
@@ -177,7 +186,7 @@ docker-compose scale worker=5
 Note that this setup will not use Hadoop for creating a HDFS, but will rather just mount a folder to all Docker containers (both master and worker container). Therefore this deployment will only work if all containers run on one single machine.
 
 
-#### Virtually distributed deployment using HDFS with docker-compose
+### Virtually distributed deployment using HDFS with docker-compose
 ADAMpro can be started in a virtually distributed setup using docker-compose. The folder `scripts/docker-hdfs` contains a `docker-compose.yml`; move into the `docker-hdfs` folder and run:
 ```
 docker-compose up
@@ -185,7 +194,7 @@ docker-compose up
 This will start up a master and a single worker node. Note that using the `scale` command of `docker-compose` you may create multiple workers; however, the number of master nodes (and Hadoop name nodes) is limited to 1.
 
 
-#### Distributed deployment using HDFS with Docker
+### Distributed deployment using HDFS with Docker
 ADAMpro can be started in a truly distributed setup with independent nodes connected via network. On the master node run
 ``` 
 export ENV_ADAMPRO_MASTER_HOSTNAME=$HOSTNAME 
@@ -199,7 +208,9 @@ export ENV_ADAMPRO_MASTER_IP= #set IP address of master host
 export ENV_ADAMPRO_MEMORY= #choose a certain amount of memory
 docker run --name adamproHDFSWorker --network=host -p 2122:2122 -p 7012:7012 -p 7013:7013 -p 7014:7014 -p 7015:7015 -p 7016:7016 -p 8020:8020  -p 8030:8030  -p 8031:8031 -p 8032:8032 -p 8081:8081 -p 8881:8881 -p 9000:9000 -p 38000:38000 -p 39000:39000 -p 50010:50010 -p 50020:50020 -p 50070:50070 -p 50075:50075 -e "ADAMPRO_MASTER=spark://$ENV_ADAMPRO_MASTER_HOSTNAME:7077"  -e "ADAMPRO_MASTER_HOSTNAME=$ENV_ADAMPRO_MASTER_HOSTNAME" -e "ADAMPRO_EXECUTOR_MEMORY=$ENV_ADAMPRO_MEMORY"  -e "SPARK_WORKER_INSTANCES=1" --add-host $ENV_ADAMPRO_MASTER_HOSTNAME:$ENV_ADAMPRO_MASTER_IP --entrypoint="/adampro/bootstrap.sh" -d vitrivr/adampro:latest-hdfs -d --workernode
 ```
-where you should set the hostname and the ip address of the master node, and the amount of memory to use.
+where you should set the hostname and the ip address of the master node, and the amount of memory to use. 
+
+To open up the web UI of ADAMpro go to the master node. Port 9099 will serve, as usual the web UI. Similarly, for connecting via grpc to ADAMpro, connect to the master.
 
 #### Deployment using Docker swarm
 Consider [the official documentation](https://docs.docker.com/engine/swarm/swarm-tutorial/) and [this inofficial documentation](https://github.com/sfedyakov/hadoop-271-cluster#3-running-hadoop-cluster-on-distributed-machines-with-docker-machine-and-docker-compose) for more information on how to use the images with Docker swarm and how to set up a Docker swarm cluster.
