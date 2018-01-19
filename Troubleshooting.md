@@ -1,6 +1,6 @@
 ### My queries take too long for answering.
 
-The reasons for this might be very diffrent. Try the following steps:
+Try the following steps:
 1. Adjust the Spark parameters (in particular `$ADAMPRO_MEMORY`, `$ADAMPRO_MASTER`).
 2. Adjust the ADAMpro parameters; add the following parameters
 * `defaultPartitions = 8`
