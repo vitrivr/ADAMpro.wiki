@@ -15,7 +15,7 @@ ADAMpro builds on [Apache Spark 2](http://spark.apache.org) and uses a large var
 ADAMpro comes with a set of unit tests which can be run from the [test package](https://github.com/vitrivr/ADAMpro/tree/master/src/test). Note that for having all test pass, a certain setup is necessary. For instance, for having the PostGIS test pass, the database has to be set up and it must be configured in the configuration file. You may use the script `setupLocalUnitTests.sh` for setting up all the necessary Docker containers for then performing the unit tests.
 
 ## Debugging
-We recommend the use of IntelliJ IDEA for developing ADAMpro. It can be run locally using the run commands in the IDE for debugging purposes.
+We recommend the use of IntelliJ IDEA for developing ADAMpro. It can be run locally using the run commands in the IDE for debugging purposes. For this, in `build.sbt` remove the `%provided` option and `ExclusionRule("io.netty")` from the `coreLibs`.
 
 Note that the behaviour of ADAMpro, when run locally, might be different than when submitted to Apache Spark (using `./spark-submit`), in particular because of the inclusion of different package versions (e.g., Apache Spark will come with a certain version of netty, which is used even if `build.sbt` includes a newer version; we refrain from using the `spark.driver.userClassPathFirst` option as this is experimental).
 
