@@ -11,6 +11,14 @@ ADAMpro builds on [Apache Spark 2](http://spark.apache.org) and uses a large var
 
 # Development
 
+## Clone Repository
+Clone the repository from github. Note that the folder `grpc` is a sub-module. Hence, you will have to run
+```
+git clone --recursive git@github.com:vitrivr/ADAMpro.git
+```
+for cloning the repository.
+
+
 ## Unit tests
 ADAMpro comes with a set of unit tests which can be run from the [test package](https://github.com/vitrivr/ADAMpro/tree/master/src/test). Note that for having all test pass, a certain setup is necessary. For instance, for having the PostGIS test pass, the database has to be set up and it must be configured in the configuration file. You may use the script `setupLocalUnitTests.sh` for setting up all the necessary Docker containers for then performing the unit tests.
 
