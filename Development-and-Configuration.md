@@ -14,7 +14,7 @@ ADAMpro builds on [Apache Spark 2](http://spark.apache.org) and uses a large var
 ## Clone Repository
 Clone the repository from github. Note that the folder `grpc` is a sub-module. Hence, you will have to run
 ```
-git clone --recursive git@github.com:vitrivr/ADAMpro.git
+git clone --recursive https://github.com/vitrivr/ADAMpro.git 
 ```
 for cloning the repository.
 
