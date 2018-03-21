@@ -32,7 +32,11 @@ docker restart adampro
 Note that you may want to adjust the number of workers (set `ADAMPRO_MASTER` to something like `local[X]` where X denotes the number of workers) and the memory used by Apache Spark (set `ADAMPRO_EXECUTOR_MEMORY` and `ADAMPRO_DRIVER_MEMORY`).
 
 # Native deployment
-ADAMpro can be built using [sbt](http://www.scala-sbt.org/). We provide various sbt tasks to simplify the deployment and development.
+Clone the repository from github. Note that the folder `grpc` is a sub-module. Hence, you will have to run
+```
+git clone --recursive https://github.com/vitrivr/ADAMpro.git 
+```
+for cloning the repository. ADAMpro can be built using [sbt](http://www.scala-sbt.org/). We provide various sbt tasks to simplify the deployment and development.
 
 * `assembly` creates a fat jar with ADAMpro to submit to spark, run `sbt proto` first
 * `proto` generates a jar file from the grpc folder and includes it in the main project (this is necessary, as shadowing is necessary of the netty dependency)
