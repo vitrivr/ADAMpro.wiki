@@ -18,7 +18,9 @@ git clone --recursive https://github.com/vitrivr/ADAMpro.git
 ```
 for cloning the repository.
 
-## Known Issues
+
+## Known Issues
+
 If you get an error when initalizing the spark-driver, you will need to [modify your /etc/hosts](https://stackoverflow.com/questions/34601554/mac-spark-shell-error-initializing-sparkcontext) for fixing this issue
 
 
