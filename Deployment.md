@@ -29,7 +29,7 @@ docker exec adampro tar -C /adampro/data/ -xzf /adampro/data/osvc.tar.gz
 docker restart adampro
 ```
 
-Note that you may want to adjust the number of workers (set `ADAMPRO_MASTER` to something like `local[X]` where X denotes the number of workers) and the memory used by Apache Spark (set `ADAMPRO_EXECUTOR_MEMORY` and `ADAMPRO_DRIVER_MEMORY`).
+Note that you may want to adjust the number of workers (set `ADAMPRO_MASTER` to something like `local[X]` where X denotes the number of workers) and the memory used by Apache Spark (set `ADAMPRO_MEMORY`).
 
 # Native deployment
 Clone the repository from github. Note that the folder `grpc` is a sub-module. Hence, you will have to run
