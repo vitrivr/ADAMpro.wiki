@@ -1,9 +1,9 @@
 # Simple Docker container
 The simple Docker image has been presented in the [[getting started|Home#quick-start]] section already. It allows to store data in Apache Parquet file, but makes no use of other storage engines or distribution. For starting the simple deployment run
 ```
-docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -d vitrivr/adampro:latest
+docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -p 5432:5432 -p 8983:8983 -d vitrivr/adampro:latest
 ```
-where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI and port 4040 is for the Spark web UI.
+where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI, port 4040 is for the Spark web UI, 5432 exposes the Postgres instance and 8983 the Solr instance.
 
 Our Docker containers come with an update script located at `/adampro/update.sh`, which allows you to check out the newest version of the code from the repository and re-build the jars without creating a new container (and therefore loosing existing data). To run the update routine, run in your host system:
 
