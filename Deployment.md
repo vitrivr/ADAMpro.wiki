@@ -1,9 +1,9 @@
 # Simple Docker container
 The simple Docker image has been presented in the [[getting started|Home#quick-start]] section already. It allows to store data in Apache Parquet file, but makes no use of other storage engines or distribution. For starting the simple deployment run
 ```
-docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -p 5432:5432 -p 8983:8983 -d vitrivr/adampro:latest
+docker run --name adampro -p 5890:5890 -p 9099:9099 -p 4040:4040 -d vitrivr/adampro:latest
 ```
-where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI, port 4040 is for the Spark web UI, 5432 exposes the Postgres instance and 8983 the Solr instance.
+where port 5890 denotes the port to connect with an application to ADAMpro, port 9099 serves the ADAMpro web UI and port 4040 is for the Spark web UI.
 
 Our Docker containers come with an update script located at `/adampro/update.sh`, which allows you to check out the newest version of the code from the repository and re-build the jars without creating a new container (and therefore loosing existing data). To run the update routine, run in your host system:
 
@@ -17,9 +17,9 @@ Note that the Docker container makes use of a number of environment variables wh
 # Self-contained Docker container
 We have presented how to start a minimal Docker container. For self-container containers which come with PostgreSQL and solr within the container, you may use
 ```
-docker run --name adampro -p 4040:4040 -p 5890:5890 -p 9099:9099 -d vitrivr/adampro:latest-selfcontained
+docker run --name adampro -p 4040:4040 -p 5890:5890 -p 9099:9099 -p 5432:5432 -p 8983:8983 -d vitrivr/adampro:latest-selfcontained
 ```
-where port 4040 serves the Spark web UI and port 9099 the ADAMpro UI. Port 5890 allows to connect using the grpc interface to ADAMpro.
+where port 4040 serves the Spark web UI and port 9099 the ADAMpro UI. Port 5890 allows to connect using the grpc interface to ADAMpro. Port 5432 exposes the Postgres instance and 8983 the Solr instance
 
 For demo purposes, this container can be filled with data. We provide the OSVC data for [download](http://download-dbis.dmi.unibas.ch/ADAMpro/osvc.tar.gz). Untar the folder and copy to `adampro/data`; then restart the container.
 
